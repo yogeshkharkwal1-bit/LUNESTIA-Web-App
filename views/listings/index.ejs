@@ -1,0 +1,275 @@
+<% layout("/layouts/boilerplate") %>
+<link rel="stylesheet" href="/css/listings-index.css" />
+
+<section class="wl-explore-page" aria-label="Explore LUNESTIA">
+
+  <!-- TOP CATEGORY ICONS STRIP WITH SIDE SCROLL -->
+  <div class="wl-filters-wrapper" id="filtersWrapper">
+    <button type="button"
+            class="wl-scroll-btn wl-scroll-prev"
+            id="scrollFiltersLeft"
+            aria-label="Scroll categories left">
+      <i class="fa-solid fa-chevron-left"></i>
+    </button>
+
+    <div id="filters" role="tablist" aria-label="Property categories">
+
+      <button type="button" class="filter active" data-category="all">
+        <div class="filter-icon"><i class="fa-solid fa-house"></i></div>
+        <p>All Stays</p>
+      </button>
+
+      <button type="button" class="filter" data-category="trending">
+        <div class="filter-icon"><i class="fa-solid fa-fire"></i></div>
+        <p>Trending</p>
+      </button>
+
+      <button type="button" class="filter" data-category="beach">
+        <div class="filter-icon"><i class="fa-solid fa-umbrella-beach"></i></div>
+        <p>Beach</p>
+      </button>
+
+      <button type="button" class="filter" data-category="cabins">
+        <div class="filter-icon"><i class="fa-solid fa-mountain-sun"></i></div>
+        <p>Cabins</p>
+      </button>
+
+      <button type="button" class="filter" data-category="amazing pools">
+        <div class="filter-icon"><i class="fa-solid fa-person-swimming"></i></div>
+        <p>Amazing Pools</p>
+      </button>
+
+      <button type="button" class="filter" data-category="camping">
+        <div class="filter-icon"><i class="fa-solid fa-campground"></i></div>
+        <p>Camping</p>
+      </button>
+
+      <button type="button" class="filter" data-category="hotels">
+        <div class="filter-icon"><i class="fa-solid fa-hotel"></i></div>
+        <p>Hotels</p>
+      </button>
+
+      <button type="button" class="filter" data-category="countryside">
+        <div class="filter-icon"><i class="fa-solid fa-tree"></i></div>
+        <p>Countryside</p>
+      </button>
+
+      <button type="button" class="filter" data-category="luxury">
+        <div class="filter-icon"><i class="fa-solid fa-crown"></i></div>
+        <p>Luxury</p>
+      </button>
+
+      <button type="button" class="filter" data-category="pet friendly">
+        <div class="filter-icon"><i class="fa-solid fa-paw"></i></div>
+        <p>Pet Friendly</p>
+      </button>
+
+      <button type="button" class="filter" data-category="villas">
+        <div class="filter-icon"><i class="fa-solid fa-building"></i></div>
+        <p>Villas</p>
+      </button>
+
+      <button type="button" class="filter" data-category="mountains">
+        <div class="filter-icon"><i class="fa-solid fa-mountain"></i></div>
+        <p>Mountains</p>
+      </button>
+
+      <button type="button" class="filter" data-category="lakefront">
+        <div class="filter-icon"><i class="fa-solid fa-water"></i></div>
+        <p>Lakefront</p>
+      </button>
+
+      <button type="button" class="filter" data-category="tiny homes">
+        <div class="filter-icon"><i class="fa-solid fa-igloo"></i></div>
+        <p>Tiny Homes</p>
+      </button>
+
+      <button type="button" class="filter" data-category="treehouses">
+        <div class="filter-icon"><i class="fa-solid fa-seedling"></i></div>
+        <p>Treehouses</p>
+      </button>
+
+      <button type="button" class="filter" data-category="heritage">
+        <div class="filter-icon"><i class="fa-solid fa-landmark"></i></div>
+        <p>Heritage</p>
+      </button>
+
+      <button type="button" class="filter" data-category="castles">
+        <div class="filter-icon"><i class="fa-solid fa-chess-rook"></i></div>
+        <p>Castles</p>
+      </button>
+
+      <button type="button" class="filter" data-category="design">
+        <div class="filter-icon"><i class="fa-solid fa-compass-drafting"></i></div>
+        <p>Design</p>
+      </button>
+
+      <button type="button" class="filter" data-category="tropical">
+        <div class="filter-icon"><i class="fa-solid fa-palmtree"></i></div>
+        <p>Tropical</p>
+      </button>
+
+      <button type="button" class="filter" data-category="workspaces">
+        <div class="filter-icon"><i class="fa-solid fa-laptop"></i></div>
+        <p>Workspaces</p>
+      </button>
+      
+
+    </div>
+
+    <button type="button"
+            class="wl-scroll-btn wl-scroll-next"
+            id="scrollFiltersRight"
+            aria-label="Scroll categories right">
+      <i class="fa-solid fa-chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- LISTINGS HEADER BAR -->
+  <div class="wl-grid-header">
+    <h2 class="wl-section-heading" id="activeCategoryHeading">All Stays</h2>
+    <span class="wl-stay-count" id="visibleListingsCount"><%= allListing.length %> stays</span>
+  </div>
+
+  <!-- LISTINGS GRID -->
+  <div class="wl-listings-grid" id="listingsGrid">
+    <% for (let listing of allListing) { %>
+      <a href="/listings/<%= listing._id %>"
+         class="wl-listing-link"
+         data-title="<%= (listing.title || '').toLowerCase() %>"
+         data-location="<%= (listing.location || '').toLowerCase() %>"
+         data-country="<%= (listing.country || '').toLowerCase() %>"
+         data-category="<%= (listing.category || '').toLowerCase() %>">
+        <article class="wl-card">
+          <div class="wl-card-img-wrap">
+            <img
+              src="<%= listing.image && listing.image.url ? listing.image.url : 'https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=1000&auto=format&fit=crop' %>"
+              class="wl-card-img"
+              alt="<%= listing.title %>"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="wl-card-body">
+            <div class="wl-card-top-row">
+              <h3 class="wl-card-title"><%= listing.title %></h3>
+            </div>
+
+            <% if (listing.location || listing.country) { %>
+              <p class="wl-card-location">
+                <%= [listing.location, listing.country].filter(Boolean).join(", ") %>
+              </p>
+            <% } %>
+
+            <p class="wl-card-price">
+              <span class="wl-price-amount">&#8377;<%= Number(listing.price || 0).toLocaleString('en-IN') %></span>
+              <span class="wl-price-unit">/ night</span>
+            </p>
+          </div>
+        </article>
+      </a>
+    <% } %>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div class="wl-empty-state" id="noMatchingListings" style="display: none;">
+    <i class="fa-solid fa-compass"></i>
+    <h3>No stays found in this category</h3>
+    <p>Try selecting another category or view all available stays.</p>
+    <button type="button" class="wl-reset-btn" id="resetFiltersBtn">Show All Stays</button>
+  </div>
+
+</section>
+
+<script>
+  (function () {
+    const filterButtons = Array.from(document.querySelectorAll("#filters .filter"));
+    const listingLinks = Array.from(document.querySelectorAll("#listingsGrid .wl-listing-link"));
+    const headingEl = document.getElementById("activeCategoryHeading");
+    const countEl = document.getElementById("visibleListingsCount");
+    const emptyStateEl = document.getElementById("noMatchingListings");
+    const resetBtn = document.getElementById("resetFiltersBtn");
+
+    const filtersStrip = document.getElementById("filters");
+    const scrollLeftBtn = document.getElementById("scrollFiltersLeft");
+    const scrollRightBtn = document.getElementById("scrollFiltersRight");
+
+    function applyCategoryUI(selectedBtn) {
+      filterButtons.forEach((btn) => btn.classList.remove("active"));
+      selectedBtn.classList.add("active");
+
+      const category = (selectedBtn.dataset.category || "all").toLowerCase().trim();
+      const labelText = selectedBtn.querySelector("p")?.textContent?.trim() || "All Stays";
+
+      if (headingEl) {
+        headingEl.textContent = category === "all" ? "All Stays" : labelText;
+      }
+
+      const hasExplicitCategories = listingLinks.some((el) => (el.dataset.category || "").trim() !== "");
+      let visibleCount = 0;
+
+      listingLinks.forEach((cardLink) => {
+        if (category === "all") {
+          cardLink.style.display = "";
+          visibleCount += 1;
+          return;
+        }
+
+        const cardCat = (cardLink.dataset.category || "").toLowerCase();
+        const cardTitle = (cardLink.dataset.title || "").toLowerCase();
+        const cardLoc = (cardLink.dataset.location || "").toLowerCase();
+
+        const matches = hasExplicitCategories
+          ? cardCat.includes(category) || cardTitle.includes(category) || cardLoc.includes(category)
+          : true;
+
+        cardLink.style.display = matches ? "" : "none";
+        if (matches) visibleCount += 1;
+      });
+
+      if (countEl) {
+        countEl.textContent = `${visibleCount} ${visibleCount === 1 ? "stay" : "stays"}`;
+      }
+
+      if (emptyStateEl) {
+        emptyStateEl.style.display = visibleCount === 0 ? "flex" : "none";
+      }
+    }
+
+    function updateScrollButtons() {
+      if (!filtersStrip || !scrollLeftBtn || !scrollRightBtn) return;
+      const maxScrollLeft = filtersStrip.scrollWidth - filtersStrip.clientWidth;
+      scrollLeftBtn.classList.toggle("is-hidden", filtersStrip.scrollLeft <= 4);
+      scrollRightBtn.classList.toggle("is-hidden", filtersStrip.scrollLeft >= maxScrollLeft - 4 || maxScrollLeft <= 4);
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => applyCategoryUI(btn));
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        const allBtn = filterButtons.find((b) => b.dataset.category === "all");
+        if (allBtn) applyCategoryUI(allBtn);
+      });
+    }
+
+    if (scrollLeftBtn && filtersStrip) {
+      scrollLeftBtn.addEventListener("click", () => {
+        filtersStrip.scrollBy({ left: -280, behavior: "smooth" });
+      });
+    }
+
+    if (scrollRightBtn && filtersStrip) {
+      scrollRightBtn.addEventListener("click", () => {
+        filtersStrip.scrollBy({ left: 280, behavior: "smooth" });
+      });
+    }
+
+    if (filtersStrip) {
+      filtersStrip.addEventListener("scroll", updateScrollButtons, { passive: true });
+      window.addEventListener("resize", updateScrollButtons, { passive: true });
+      updateScrollButtons();
+    }
+  })();
+</script>

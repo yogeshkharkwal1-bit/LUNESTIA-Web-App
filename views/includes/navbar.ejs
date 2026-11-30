@@ -1,0 +1,166 @@
+<nav class="lunestia-navbar">
+
+  <!-- BRAND + MOBILE TOP ROW -->
+  <div class="mobile-header-row">
+    <div class="nav-brand">
+      <a href="/listings">
+        <span class="brand-symbol">☾</span>
+        <span>LUNESTIA</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- MOBILE TOP SEARCH PILL (AIRBNB STYLE) -->
+  <button type="button"
+          class="mobile-top-search-trigger"
+          id="openMobileSearchTop"
+          aria-label="Search destinations or stays">
+    <span class="mobile-search-main">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <span class="mobile-search-text">
+        <span class="mobile-search-title">Where to?</span>
+        <span class="mobile-search-sub">Destinations · Hotels · Stays</span>
+      </span>
+    </span>
+    <span class="mobile-search-badge">
+      <i class="fa-solid fa-sliders"></i>
+    </span>
+  </button>
+
+  <!-- DESKTOP NAVIGATION -->
+  <div class="desktop-navigation">
+
+    <div class="nav-links-left">
+      <a href="/listings" class="nav-item">
+        <i class="fa-solid fa-house"></i>
+        Home
+      </a>
+
+      <a href="/listings" class="nav-item">
+        <i class="fa-solid fa-globe"></i>
+        Explore
+      </a>
+    </div>
+
+    <!-- SEARCH IN THE EMPTY CENTER AREA -->
+    <form action="/listings" method="GET" class="desktop-search">
+      <input
+        type="search"
+        name="search"
+        placeholder="Search destinations, hotels..."
+        aria-label="Search listings">
+
+      <button type="submit" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </form>
+
+    <div class="desktop-actions">
+
+      <a href="/listings/new" class="add-listing">
+        <i class="fa-solid fa-plus"></i>
+        Add Listing
+      </a>
+
+      <% if(!currUser) { %>
+
+        <a href="/login" class="login-link">Log In</a>
+        <a href="/signup" class="signup-link">Sign Up</a>
+
+      <% } else { %>
+
+        <a href="/logout" class="logout-link">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          Log Out
+        </a>
+
+      <% } %>
+
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE EXPANDABLE SEARCH PANEL -->
+<div class="mobile-search-box" id="mobileSearchBox">
+  <form action="/listings" method="GET">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input
+      type="search"
+      name="search"
+      placeholder="Where do you want to go?"
+      aria-label="Search listings">
+    <button type="submit">Search</button>
+  </form>
+</div>
+
+<!-- MOBILE BOTTOM NAVIGATION -->
+<div class="mobile-bottom-navigation">
+
+  <a href="/listings" class="mobile-nav-link">
+    <i class="fa-solid fa-house"></i>
+    <span>Home</span>
+  </a>
+
+  <a href="/listings" class="mobile-nav-link">
+    <i class="fa-solid fa-globe"></i>
+    <span>Explore</span>
+  </a>
+
+  <button type="button"
+          class="mobile-nav-link"
+          id="openMobileSearch">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span>Search</span>
+  </button>
+
+  <% if(!currUser) { %>
+
+    <a href="/login" class="mobile-nav-link">
+      <i class="fa-solid fa-right-to-bracket"></i>
+      <span>Log In</span>
+    </a>
+
+    <a href="/signup" class="mobile-nav-link">
+      <i class="fa-solid fa-user-plus"></i>
+      <span>Sign Up</span>
+    </a>
+
+  <% } else { %>
+
+    <a href="/listings/new" class="mobile-nav-link">
+      <i class="fa-solid fa-plus"></i>
+      <span>Add</span>
+    </a>
+
+    <a href="/logout" class="mobile-nav-link">
+      <i class="fa-solid fa-right-from-bracket"></i>
+      <span>Log Out</span>
+    </a>
+
+  <% } %>
+
+</div>
+
+<script>
+  const topSearchTrigger = document.getElementById("openMobileSearchTop");
+  const bottomSearchButton = document.getElementById("openMobileSearch");
+  const searchBox = document.getElementById("mobileSearchBox");
+
+  function toggleMobileSearch() {
+    if (!searchBox) return;
+    searchBox.classList.toggle("active");
+
+    if (searchBox.classList.contains("active")) {
+      const input = searchBox.querySelector("input");
+      if (input) input.focus();
+    }
+  }
+
+  if (topSearchTrigger) {
+    topSearchTrigger.addEventListener("click", toggleMobileSearch);
+  }
+
+  if (bottomSearchButton) {
+    bottomSearchButton.addEventListener("click", toggleMobileSearch);
+  }
+</script>

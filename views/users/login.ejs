@@ -1,0 +1,116 @@
+<% layout("/layouts/boilerplate") %>
+<link rel="stylesheet" href="/css/login.css" />
+
+<section class="wl-auth-page" aria-label="Log in to LUNESTIA">
+  <div class="wl-auth-card">
+
+    <!-- LEFT VISUAL PANEL -->
+    <div class="wl-auth-visual">
+      <div class="wl-auth-brand">
+        <span class="wl-brand-symbol" aria-hidden="true">☾</span>
+        <span class="wl-wordmark">LUNESTIA</span>
+      </div>
+
+      <h2 class="wl-auth-heading">Welcome back</h2>
+      <p class="wl-auth-desc">
+        Sign in to explore stays, list your space, and plan memorable trips.
+      </p>
+
+      <ul class="wl-auth-features">
+        <li><i class="fa-solid fa-check"></i> Discover handpicked stays &amp; hotels</li>
+        <li><i class="fa-solid fa-check"></i> Add and manage your own listings</li>
+        <li><i class="fa-solid fa-check"></i> Seamless travel experience across devices</li>
+      </ul>
+    </div>
+
+    <!-- RIGHT FORM PANEL -->
+    <div class="wl-auth-form-panel">
+      <div class="wl-auth-header">
+        <h1 class="wl-auth-title">Log in</h1>
+        <p class="wl-auth-subtitle">Enter your username and password to continue</p>
+      </div>
+
+      <form action="/login" method="POST" class="wl-auth-form" id="loginForm" novalidate>
+        <div class="wl-field">
+          <label for="username" class="wl-label">Username</label>
+          <div class="wl-input-wrap">
+            <i class="fa-regular fa-user wl-input-icon" aria-hidden="true"></i>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              class="wl-input"
+              placeholder="Enter your username"
+              autocomplete="username"
+              required
+            />
+          </div>
+          <span class="wl-error-msg">Please enter your username.</span>
+        </div>
+
+        <div class="wl-field">
+          <label for="password" class="wl-label">Password</label>
+          <div class="wl-input-wrap">
+            <i class="fa-solid fa-lock wl-input-icon" aria-hidden="true"></i>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="wl-input wl-input-password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              class="wl-toggle-password"
+              id="togglePasswordBtn"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              <i class="fa-regular fa-eye" id="togglePasswordIcon"></i>
+            </button>
+          </div>
+          <span class="wl-error-msg">Please enter your password.</span>
+        </div>
+
+        <button type="submit" class="wl-submit-btn">Log In</button>
+      </form>
+
+      <p class="wl-auth-switch">
+        New to LUNESTIA? <a href="/signup">Create an account</a>
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<script>
+  (function () {
+    const form = document.getElementById("loginForm");
+    const toggleBtn = document.getElementById("togglePasswordBtn");
+    const passwordInput = document.getElementById("password");
+    const toggleIcon = document.getElementById("togglePasswordIcon");
+
+    if (toggleBtn && passwordInput && toggleIcon) {
+      toggleBtn.addEventListener("click", () => {
+        const isHidden = passwordInput.type === "password";
+        passwordInput.type = isHidden ? "text" : "password";
+        toggleBtn.setAttribute("aria-pressed", String(isHidden));
+        toggleBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+        toggleIcon.classList.toggle("fa-eye", !isHidden);
+        toggleIcon.classList.toggle("fa-eye-slash", isHidden);
+      });
+    }
+
+    if (form) {
+      form.addEventListener("submit", (event) => {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+        }
+        form.classList.add("was-validated");
+      });
+    }
+  })();
+</script>

@@ -10,7 +10,7 @@
             <p>Share your space with the WanderLust community</p>
         </div>
 
-        <form method="post" action="/listings" novalidate enctype="multipart/form-data">
+        <form method="post" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
             <div class="mb-3">
                 <label for="title" class="form-label">
                     <i class="fa-solid fa-heading"></i> Title
@@ -44,14 +44,14 @@
                     <i class="fa-solid fa-image"></i> Image Upload
                 </label>
                 <input
+                    id="image"
                     name="listing[image]" 
                     type="file"
                     accept="image/*"
                     class="form-control" 
                     required
                 />
-        
-                <div class="invalid-feedback">Please upload a valid image</div>
+                <div class="invalid-feedback">Please upload an image</div>
             </div>
 
             <div class="row">

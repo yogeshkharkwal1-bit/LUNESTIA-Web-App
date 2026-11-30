@@ -6,16 +6,19 @@ const {reviewsSchema} = require("./schema.js");
 const Review = require("./model/reviews.js");
 
 
-module.exports.validateListing = (req,res,next) =>{
-    // Validate the complete form body because the Joi schema wraps fields in `listing`.
-    const {error}  = listingSchema.validate(req.body);
-    if (error) {
-        // Invalid form data should be returned to the user as a 400 response.
-        throw new ExpressError(400, error.details[0].message);
-    }else{
-        next();
-    }
-    
+module.exports.validateListing = (req, res, next) => {
+  if (!req.file) {
+    throw new ExpressError(400, "Listing image is required.");
+  }
+
+  // Validate the complete form body because the Joi schema wraps fields in `listing`.
+  const { error } = listingSchema.validate(req.body);
+  if (error) {
+    // Invalid form data should be returned to the user as a 400 response.
+    throw new ExpressError(400, error.details[0].message);
+  }
+
+  next();
 };
 
 module.exports.validateReview = (req,res,next) =>{

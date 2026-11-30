@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const Schema = mongoose.Schema;
 const Review = require("./reviews.js");
+const { required } = require("joi");
 
 const listingSchema = new Schema({
     title:{
@@ -13,6 +14,7 @@ const listingSchema = new Schema({
         {
             filename:String,
             url:String,
+            required:true,
             
         },
     price:Number,

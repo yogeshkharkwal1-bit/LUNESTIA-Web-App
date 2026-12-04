@@ -8,18 +8,31 @@ const listingSchema = new Schema({
         type:String,
         required:true
     },
-    description:String,
+    description:{
+        type:String,
+        required:true
+    },
     // Mongoose Schema mein default value set karne ke liye ensure karein:
     image: 
         {
-            filename:String,
-            url:String,
-            required:true,
-            
+            filename:{
+                type:String,
+                required:true
+            },
+            url:{
+                type:String,
+                required:true
+            }
         },
     price:Number,
-    location:String,
-    country:String,
+    location:{
+                type:String,
+                required:true
+            },
+    country:{
+                type:String,
+                required:true
+            },
     review:[{
         type:Schema.Types.ObjectId,
         ref:"Review",
